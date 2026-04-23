@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/Sidebar";
+import { Toaster } from 'sonner';
 
 const inter = Inter({ subsets: ["latin"], display: 'swap' });
 
@@ -16,14 +16,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.className} bg-[var(--background)] text-[var(--foreground)] antialiased h-screen flex overflow-hidden`}
+        className={`${inter.className} bg-[var(--background)] text-[var(--foreground)] antialiased`}
+        suppressHydrationWarning
       >
-        <Sidebar />
-        <main className="flex-1 h-full overflow-y-auto w-full p-4 md:p-8 lg:px-12 bg-gradient-to-br from-[#060b13] to-[#0a1120]">
-          {children}
-        </main>
+        {children}
+        <Toaster theme="dark" position="top-center" richColors />
       </body>
     </html>
   );
